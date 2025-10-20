@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #f5c6cb, #c1e1c1);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-size: 18px;
+        }
+
+        h3 {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #6c5ce7;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h3>⏳ Quiz Results</h3>
+    {% if all_results %}
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Date</th>
+                <th>Score</th>
+                <th>Total</th>
+            </tr>
+            {% for r in all_results %}
+                <tr>
+                    <td>{{ r.user.username }}</td>
+                    <td>{{ r.date|date:"M d, Y H:i" }}</td>
+                    <td>{{ r.score }}</td>
+                    <td>{{ r.total }}</td>
+                </tr>
+                <tr>
+                    {% empty %}
+                    <tr><td colspan="4">No results yet.</td></tr>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No results available yet.</p>
+    {% endif %}
+</body>
+</html>
